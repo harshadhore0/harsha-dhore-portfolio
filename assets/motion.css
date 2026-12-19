@@ -1,55 +1,4 @@
-    .custom-cursor {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 28px;
-      height: 28px;
-      border: 1.5px solid #2B2228;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 99999;
-      mix-blend-mode: difference;
-      transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), 
-                  width 0.24s cubic-bezier(0.23, 1, 0.32, 1), 
-                  height 0.24s cubic-bezier(0.23, 1, 0.32, 1),
-                  border-radius 0.24s cubic-bezier(0.23, 1, 0.32, 1),
-                  background-color 0.2s ease,
-                  border-color 0.2s ease,
-                  box-shadow 0.24s ease;
-      transform: translate(-50%, -50%);
-    }
-    .custom-cursor-dot {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 5px;
-      height: 5px;
-      background: #2B2228;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 99999;
-      mix-blend-mode: difference;
-      transition: transform 0.1s ease, opacity 0.18s ease;
-      transform: translate(-50%, -50%);
-    }
-
-    .custom-cursor.active {
-      width: 52px;
-      height: 52px;
-      mix-blend-mode: normal;
-      border-color: #E05A36;
-      background-color: rgba(224, 90, 54, 0.08);
-      border-width: 2px;
-    }
-
-    .custom-cursor-dot.active {
-      transform: translate(-50%, -50%) scale(0.3);
-    }
-
-    .margin-note {
+.margin-note {
       position: fixed; z-index: 9998; max-width: 264px;
       background: #FFFDF8; border: 1px solid #F0DFC6;
       border-left: 3px solid var(--p);
@@ -157,7 +106,7 @@
     #contact .soc:hover::before { transform: translateY(0); }
     #contact .soc:hover svg { transform: scale(1.18) rotate(4deg); }
     #contact .soc:active { transform: translateY(-2px) scale(.94); }
-.pointer-area,.pointer-area *{cursor:none!important}
+
 #contact .soc{position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(34,24,30,.05)}
 #contact .soc:is(:hover,:focus-visible){background:white;color:white}
 #contact .soc:focus-visible:before{transform:translateY(0)}

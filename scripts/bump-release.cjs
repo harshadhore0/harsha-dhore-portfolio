@@ -9,5 +9,5 @@ const next = release + 1
 const html = fs.readFileSync(file,'utf8')
 if (!html.includes('const release = '+release+';')) throw Error('Release mismatch')
 fs.writeFileSync(file, html.replace('const release = '+release+';', 'const release = '+next+';')
-  .replace(/(assets\/(?:type|final|mobile|motion)\.css|scripts\/final\.js)\?r=\d+/g, '$1?r='+next))
+  .replace(/(assets\/(?:type|final|mobile|motion|cursor)\.css|scripts\/(?:final|cursor)\.js)\?r=\d+/g, '$1?r='+next))
 fs.writeFileSync(manifest, JSON.stringify({release:next})+'\n')

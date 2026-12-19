@@ -320,38 +320,4 @@ if(!reduce){
  if(d.open)d.querySelectorAll(':scope > :not(summary)').forEach(el=>el.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'}))
  }))
 }
-if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
- const ring=document.createElement('div'),dot=document.createElement('div')
- ring.className='custom-cursor'
- dot.className='custom-cursor-dot'
- document.body.append(ring,dot)
- let x=0,y=0,tx=0,ty=0,frame=0
- function follow(){
-  x+=(tx-x)*.16
-  y+=(ty-y)*.16
-  ring.style.left=x+'px'
-  ring.style.top=y+'px'
-  frame=Math.hypot(tx-x,ty-y)>.1?requestAnimationFrame(follow):0
- }
- function hide(){ring.style.display=dot.style.display='none'}
- hide()
- document.querySelectorAll('#about,#toolkit,#contact .line').forEach(section=>{
-  section.classList.add('pointer-area')
-  section.addEventListener('pointermove',e=>{
-   if(e.pointerType!=='mouse')return hide()
-   tx=e.clientX
-   ty=e.clientY
-   if(ring.style.display==='none'){x=tx;y=ty}
-   for(const el of [ring,dot]){
-    el.style.display='flex'
-    el.classList.toggle('active',!!e.target.closest('button,a,summary,[role=button]'))
-   }
-   dot.style.left=tx+'px'
-   dot.style.top=ty+'px'
-   if(!frame)follow()
-  })
-  section.addEventListener('pointerleave',hide)
- })
- window.addEventListener('blur',hide)
-}
 })()
