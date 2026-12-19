@@ -1,0 +1,195 @@
+    .custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #2B2228;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 99999;
+      mix-blend-mode: difference;
+      transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), 
+                  width 0.24s cubic-bezier(0.23, 1, 0.32, 1), 
+                  height 0.24s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-radius 0.24s cubic-bezier(0.23, 1, 0.32, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.24s ease;
+      transform: translate(-50%, -50%);
+    }
+    .custom-cursor-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 5px;
+      height: 5px;
+      background: #2B2228;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      mix-blend-mode: difference;
+      transition: transform 0.1s ease, opacity 0.18s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    .custom-cursor.active {
+      width: 52px;
+      height: 52px;
+      mix-blend-mode: normal;
+      border-color: #E05A36;
+      background-color: rgba(224, 90, 54, 0.08);
+      border-width: 2px;
+    }
+
+    .custom-cursor-dot.active {
+      transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    .margin-note {
+      position: fixed; z-index: 9998; max-width: 264px;
+      background: #FFFDF8; border: 1px solid #F0DFC6;
+      border-left: 3px solid var(--p);
+      padding: 10px 13px; border-radius: 8px;
+      box-shadow: 0 16px 34px rgba(34,24,30,.14);
+      font-family: 'Inter', sans-serif; font-size: 12.8px; line-height: 1.5; color: #3D312E;
+      pointer-events: none; opacity: 0; transform: translateY(8px) rotate(-1deg);
+      transition: opacity .25s ease, transform .25s cubic-bezier(.22,1,.36,1);
+    }
+    .margin-note.on { opacity: 1; transform: translateY(0) rotate(-1deg); }
+    .margin-note b { display: block; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--p); margin-bottom: 4px; }
+
+    /* ---- the gap: wipe reveal. stated is the base, observed wipes over it ---- */
+    .gapbox { user-select: none; }
+    .gapbox-inner {
+      position: relative;
+      border-radius: 16px; overflow: hidden;
+      background: #f6f5fb; border: 1px solid #ded3e3;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 6px 20px rgba(224,90,54,.05);
+      min-height: 132px;
+      cursor: ew-resize; touch-action: pan-y;
+    }
+
+    /* base + reveal layers share identical padding, alignment and typography */
+    .gap-said,
+    .gap-did-inner {
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 7px;
+      padding: 29.5px 20px;
+    }
+    @media (max-width: 640px) {
+      .gap-said, .gap-did-inner { padding: 22px 18px; }
+    }
+
+    /* base layer: always full width, always fully readable */
+    .gap-said {
+      position: relative;
+      width: 100%;
+    }
+
+    /* reveal layer: clipped from the left, its text stays at full box width */
+    .gap-did {
+      position: absolute; top: 0; bottom: 0; left: 0;
+      width: 0;
+      background: #22181E;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .gap-did-inner {
+      position: absolute; top: 0; left: 0;
+      width: var(--boxw, 100%);        /* full box width, so text never reflows */
+    }
+    .gapbox-inner:not(.dragging) .gap-did { transition: width .45s cubic-bezier(.22,1,.36,1); }
+
+    .gap-said p, .gap-did-inner p {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 1rem; font-weight: 400; line-height: 1.5; color: #22181E; margin: 0;
+    }
+    .gap-label {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 10.5px; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .gap-said .gap-label { color: var(--p); }
+    .gap-did .gap-label  { color: #d9b9d4; }
+    .gap-did p { color: #FFF8EE; }
+
+    .gap-handle {
+      position: absolute; top: 0; bottom: 0; left: 0; width: 2px;
+      background: var(--p); z-index: 5; pointer-events: none;
+    }
+    .gapbox-inner:not(.dragging) .gap-handle { transition: left .45s cubic-bezier(.22,1,.36,1); }
+    .gap-grip {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--p); color: #fff; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(224,90,54,.45);
+      transition: transform .25s cubic-bezier(.3,1.6,.5,1);
+    }
+    .gapbox-inner:hover .gap-grip { transform: translate(-50%,-50%) scale(1.14); }
+    .gapbox-inner.dragging .gap-grip { transform: translate(-50%,-50%) scale(.92); }
+    /* soft pulse until the user touches it */
+    .gapbox:not(.touched) .gap-grip { animation: gripPulse 2.4s ease-in-out infinite; }
+    @keyframes gripPulse {
+      0%,100% { box-shadow: 0 6px 16px rgba(224,90,54,.45), 0 0 0 0 rgba(224,90,54,.42); }
+      50%     { box-shadow: 0 6px 16px rgba(224,90,54,.45), 0 0 0 11px rgba(224,90,54,0); }
+    }
+    .gap-hint { margin-top: 9px; font-size: 12px; color: #7C6B66; font-style: italic; transition: opacity .3s ease; }
+    .gapbox.touched .gap-hint { opacity: .4; }
+    #contact .soc::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--soc, #E05A36);
+      transform: translateY(100%);
+      transition: transform .42s cubic-bezier(.22,1,.36,1);
+      z-index: 0;
+    }
+    #contact .soc svg { position: relative; z-index: 1; transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
+    #contact .soc:hover {
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-6px) rotate(-4deg);
+      box-shadow: 0 14px 26px color-mix(in srgb, var(--soc) 38%, transparent);
+    }
+    #contact .soc:hover::before { transform: translateY(0); }
+    #contact .soc:hover svg { transform: scale(1.18) rotate(4deg); }
+    #contact .soc:active { transform: translateY(-2px) scale(.94); }
+.pointer-area,.pointer-area *{cursor:none!important}
+#contact .soc{position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(34,24,30,.05)}
+#contact .soc:is(:hover,:focus-visible){background:white;color:white}
+#contact .soc:focus-visible:before{transform:translateY(0)}
+#contact .soc:is(:hover,:focus-visible) svg{color:white;fill:currentColor}
+#socReadout.live b{color:var(--soc)}
+#about .gapbox{margin-top:28px}
+#about .gap-did p{color:white}
+#about .profile{transition:transform .4s ease,box-shadow .4s ease}
+#journalStamp{display:inline-block;cursor:pointer}
+#toolkit .chips button{transition:transform .5s cubic-bezier(.3,1.5,.5,1),box-shadow .3s ease,border-color .25s,color .25s}
+#toolkit .chips button:is(:hover,.active){transform:translateY(-4px);box-shadow:0 12px 24px color-mix(in srgb,var(--dot) 28%,transparent)}
+#toolkit .chips button:hover:not(.active){background:white;color:var(--dot);border-color:var(--dot)}
+#toolkit .chips button:hover:not(.active):before{color:var(--dot)}
+@media(prefers-reduced-motion:no-preference){
+ #about .about-rise{opacity:0}
+ #about .in .about-rise{animation:rise .8s cubic-bezier(.22,1,.36,1) backwards;opacity:1}
+ @keyframes rise{from{opacity:0;transform:translateY(22px)}}
+ #journalStamp.stamped{animation:stamp .55s ease}
+ @keyframes stamp{30%{transform:rotate(-6deg) scale(1.1)}55%{transform:scale(.9)}}
+ #grow.grow{animation:growPlant .6s ease}
+ @keyframes growPlant{40%{transform:scale(1.22) rotate(-9deg)}}
+}
+@media(prefers-reduced-motion:reduce){
+ #contact .soc,#contact .soc:before,#contact .soc svg,.gapbox *,.margin-note,#toolkit .chips button{animation:none!important;transition:none!important;transform:none!important}
+ #contact .soc:not(:hover,:focus-visible):before{display:none}
+}
+#about #sproutEmoji{font:inherit;line-height:1;background:none;margin:0;padding:0;border:0}
+#grow{display:grid;place-items:center}
+#note:has(>small){border-color:color-mix(in srgb,var(--category) 44%,#e4e3eb)}
+#toolkit .chips button{position:relative;overflow:hidden}
+#toolkit .chips button:after{content:'';position:absolute;left:0;top:0;bottom:0;background:var(--dot);width:4px;transform:scaleY(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#toolkit .chips button:is(:hover,.active):after{transform:scaleY(1)}
+#toolkit .chips button.active:after{background:#ffffffda}
+#about .gapbox-inner{touch-action:pan-y}
+@media(prefers-reduced-motion:reduce){#about .gapbox .gap-grip{transform:translate(-50%,-50%)!important}}
