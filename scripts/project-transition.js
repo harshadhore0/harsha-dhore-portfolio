@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const projects = {
-    'mbg_index': { number: '01', title: 'Pragati, Mahila Bachat Gat', category: 'Behavioural Design', accent: '#c17a5f', image: 'images/MBG.optimized.webp' },
-    'strategicux_index': { number: '02', title: 'Food Delivery: Waiting Anxiety', category: 'Strategic UX', accent: '#2b7a66', image: 'images/Food_delivery.optimized.webp' },
-    'medicaladher_index': { number: '03', title: 'Medical Adherence', category: 'Design Probe', accent: '#8972a5', image: 'images/Medical_adhrence.optimized.webp' },
+    'mbg_index': { number: '01', title: 'Pragati, Mahila Bachat Gat', category: 'Behavioural Design', accent: '#6b3265', image: 'images/MBG.optimized.webp' },
+    'strategicux_index': { number: '02', title: 'Food Delivery: Waiting Anxiety', category: 'Strategic UX', accent: '#305329', image: 'images/Food_delivery.optimized.webp' },
+    'medicaladher_index': { number: '03', title: 'Medical Adherence', category: 'Design Probe', accent: '#8841b0', image: 'images/Medical_adhrence.optimized.webp' },
   };
   // Netlify can rewrite links to lowercase, extensionless clean URLs. GitHub
   // Pages and local servers often keep the original .html filenames instead.
@@ -84,7 +84,7 @@
     later(reset, 2400);
   }
 
-  document.addEventListener('click', (event) => {
+  function openProject(event) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || motion.matches) return;
     const link = event.target.closest('a[href]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
@@ -100,7 +100,15 @@
     void curtain.offsetHeight;
     curtain.classList.add('is-visible');
     later(() => window.location.assign(destination.href), 460);
-  });
+  }
+  document.addEventListener('click', openProject)
+  // Carousel links live in a same-origin srcdoc. Animate the entire viewport.
+  const work = document.querySelector('iframe#work')
+  if (work) {
+    const bind = () => work.contentDocument?.addEventListener('click', openProject)
+    work.addEventListener('load', bind)
+    bind()
+  }
 
   // Back/forward cache can restore the outgoing curtain; clear it immediately.
   window.addEventListener('pageshow', (event) => { if (event.persisted) reset(); });

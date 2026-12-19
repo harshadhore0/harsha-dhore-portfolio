@@ -153,3 +153,20 @@ br.wide{display:none}
  #contact:after{display:block;right:0;width:520px;height:314px;background:url(../images/canopy.webp) right bottom/1440px auto no-repeat}
  #home:before,#contact:before{background-repeat:repeat-x}
 }
+
+/* Match the 24 columns in the 1440px Figma hero, including the grid intersections. */
+@media(min-width:701px){
+ #about:before,#toolkit:before,#activities:before{
+  background-size:var(--cell,60px) var(--cell,60px);
+  background-position:var(--origin-x,0px) var(--origin-y,0px)
+ }
+ #contact:before{
+  background-size:calc(24 * var(--cell,60px)) calc(12 * var(--cell,60px));
+  background-position:center var(--origin-y,0px);
+  background-repeat:repeat
+ }
+ #home:before{background-position:center top;background-size:calc(24 * var(--cell,60px)) auto}
+}
+@media(min-width:701px) and (max-width:1150px){
+ #home:before,#contact:before{background-size:var(--cell) var(--cell);background-position:var(--origin-x) var(--origin-y)}
+}

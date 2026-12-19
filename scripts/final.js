@@ -321,3 +321,44 @@ if(!reduce){
  }))
 }
 })()
+
+// Use the top of Home as the origin even when accordions change section heights.
+;(()=>{
+ const home=document.querySelector('#home')
+ const work=document.querySelector('iframe#work')
+ const sections=[...document.querySelectorAll('body>section,body>footer'),work]
+ const desktop=matchMedia('(min-width:701px)')
+ function align(){
+  const width=home.clientWidth
+  const cell=width>1150?Math.min(60,width/24):60
+  const x=width/2-12*cell
+  const top=home.getBoundingClientRect().top
+  for(const section of sections){
+   const frame=section===work
+   const doc=frame?work.contentDocument:null
+   const target=frame?doc?.documentElement:section
+   if(!target)continue
+   const y=(top-section.getBoundingClientRect().top)%cell
+   for(const [key,value] of Object.entries({'--cell':cell,'--origin-x':x,'--origin-y':y})){
+    if(desktop.matches)target.style.setProperty(key,value+'px')
+    else target.style.removeProperty(key)
+   }
+   if(frame && doc.body && !doc.querySelector('body>i') && desktop.matches){
+    for(const mark of doc.querySelectorAll('main>i'))doc.body.append(mark.cloneNode())
+   }
+   const marks=frame?doc.querySelectorAll('body>i'):section.querySelectorAll(':scope > .cross')
+   for(const mark of marks){
+    if(!desktop.matches){mark.style.display=frame?'none':'';mark.style.translate='';continue}
+    const left=parseFloat(mark.style.left)+17
+    const row=(parseFloat(mark.style.top)+17)/60
+    mark.style.display=''
+    mark.style.translate=(x+left*cell/60-left)+'px '+(y+row*(cell-60))+'px'
+   }
+  }
+ }
+ const observer=new ResizeObserver(align)
+ for(const el of [...sections,document.querySelector('.band')])observer.observe(el)
+ work.addEventListener('load',align)
+ window.addEventListener('resize',align)
+ align()
+})()

@@ -1,6 +1,6 @@
 /* Shared case-study opening curtain; ordinary links still work without JS. */
 .project-transition {
-  --transition-accent: #c17a5f;
+  --transition-accent: #6b3265;
   position: fixed;
   inset: 0;
   z-index: 100000;
@@ -9,8 +9,8 @@
   justify-content: center;
   padding: 32px;
   box-sizing: border-box;
-  background: #f8f5ef;
-  color: #2b2228;
+  background: #f9fafc;
+  color: #211f2a;
   overflow: hidden;
   isolation: isolate;
   transform: translateY(100%);
@@ -23,7 +23,7 @@
   inset: 0;
   z-index: -1;
   opacity: .45;
-  background-image: linear-gradient(#e8e4d9 1px, transparent 1px), linear-gradient(90deg, #e8e4d9 1px, transparent 1px);
+  background-image: linear-gradient(#e4e3eb 1px, transparent 1px), linear-gradient(90deg, #e4e3eb 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, #000, transparent 75%);
 }
@@ -41,7 +41,7 @@
   margin: 0 auto 26px;
   border-radius: 12px;
   overflow: hidden;
-  background: #e8e4d9;
+  background: #e4e3eb;
 }
 .project-transition__preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-height: 500px) { .project-transition__preview { display: none; } }
@@ -53,6 +53,7 @@
   text-transform: uppercase;
 }
 .project-transition__title {
+  color: #6b3265;
   margin: 0;
   font: 500 clamp(32px, 6vw, 72px)/1.1 'Playfair Display', serif;
   letter-spacing: -.035em;
@@ -60,14 +61,14 @@
 }
 .project-transition__subtitle {
   margin: 20px 0 0;
-  color: #665c5c;
+  color: #305329;
   font: 400 14px/1.6 'Inter', system-ui, sans-serif;
 }
 .project-transition__line {
   width: 120px;
   height: 2px;
   margin: 32px auto 0;
-  background: #e8e4d9;
+  background: #e4e3eb;
   overflow: hidden;
 }
 .project-transition__line::after {
