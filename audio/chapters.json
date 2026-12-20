@@ -1,0 +1,167 @@
+[
+  [
+    "Pragati",
+    "mbg",
+    "MBG",
+    [
+      [
+        4,
+        "A question about savings",
+        "Imagine putting money into a savings group every month, but having to ask someone else how much you have saved. That question is where Pragati begins. I wanted to understand what it takes for a woman to check her own financial records.",
+        0
+      ],
+      [
+        6,
+        "Two sides of one ledger",
+        "The president of the group has to record contributions while a meeting is happening. Several members may be waiting their turn. Even a small mistake can take time to trace once everyone has gone home.",
+        18.86657596371882
+      ],
+      [
+        7,
+        "Checking a contribution",
+        "For a member, the task looks different. She wants to know whether her payment went through and what she still owes. That helped me separate two jobs that the paper register combines. Entering information and checking it.",
+        34.78371882086168
+      ],
+      [
+        8,
+        "Understanding the barriers",
+        "I used the capability, opportunity and motivation model to look at the barriers. Can someone read the entry? Can she get to it when she needs it? And what would give her confidence that the amount is right?",
+        53.34063492063492
+      ],
+      [
+        17,
+        "Testing with presidents",
+        "I tested the entry flow with group presidents. I paid attention to the steps between choosing a member and recording a payment. A useful screen had to fit the pace of a meeting and leave room to check the numbers.",
+        70.66276643990929
+      ],
+      [
+        18,
+        "Testing with members",
+        "With members, the question was whether they could find and understand their own information. Watching someone look for a balance told me more about the labels and layout than asking whether the screen looked simple.",
+        86.94453514739229
+      ],
+      [
+        20,
+        "The final design",
+        "The result is a Marathi ledger with two views. Presidents work with familiar rows and amounts. Members can look up their own records without navigating the entire group register. Both views point back to the same transactions.",
+        102.35659863945578
+      ],
+      [
+        21,
+        "What the tests showed",
+        "Twenty people took part in testing, ten presidents and ten members. The study recorded ninety percent capability. The part I find most important is the change in who can answer a question. A member can now check a contribution for herself.",
+        121.40843537414966
+      ]
+    ]
+  ],
+  [
+    "Food Delivery: Waiting Anxiety",
+    "strategic-ux",
+    "StrategicUX",
+    [
+      [
+        2,
+        "The wait after checkout",
+        "You order dinner. The app says twenty minutes. Ten minutes later, it still says twenty minutes. You start checking the tracker. Has the restaurant accepted the order? Is someone on the way? Or has something gone wrong?",
+        0
+      ],
+      [
+        4,
+        "Two kinds of customers",
+        "I compared the experiences of people who order frequently and people who order occasionally. Regular customers have a sense of how long each step usually takes. Someone ordering less often has fewer clues about what should happen next.",
+        21.692063492063493
+      ],
+      [
+        8,
+        "Mapping the journey",
+        "I mapped seven moments in the journey, from browsing to feedback. At each one I asked what the customer already knows, what they are expecting and what the app could show to help them decide what to do next.",
+        40.4087074829932
+      ],
+      [
+        15,
+        "Designing for trust",
+        "The hardest moment is when a promise changes. A new time on its own leaves the customer to guess why. I wanted the app to explain what changed and tell people when they could expect another update.",
+        56.435873015873014
+      ],
+      [
+        19,
+        "Keeping people informed",
+        "That led to two levels of information. A short update lets someone glance at their phone and get back to what they were doing. Opening the order gives them a timeline with more detail about the restaurant and delivery stages.",
+        72.02825396825396
+      ],
+      [
+        27,
+        "When things go to plan",
+        "Here is the on-time flow. The order confirmation sets an expectation. The progress view shows what is happening now. Each message has a specific job, so customers can follow the order without interpreting every movement on a map.",
+        89.12548752834468
+      ],
+      [
+        30,
+        "When the order is late",
+        "Now look at the delayed order. The first update acknowledges the delay. The customer can see a revised delivery window and choose how to receive updates. That gives them enough information to decide whether to wait or take action.",
+        109.26725623582766
+      ],
+      [
+        31,
+        "A way to get help",
+        "If waiting no longer works, support needs to be easy to reach. The next thing I would measure is how often customers reopen the tracker after a delay, and whether they can explain what happened without contacting support.",
+        127.87428571428572
+      ]
+    ]
+  ],
+  [
+    "Medical Adherence",
+    "medical-adherence",
+    "MedicalAdher",
+    [
+      [
+        2,
+        "The missed dose",
+        "Think back to the last time you forgot to take a medicine. Can you remember where it was, what you were doing, or why you missed it? Those details can be difficult to recall days later. They are exactly what I wanted to understand.",
+        0
+      ],
+      [
+        10,
+        "What the survey revealed",
+        "I started with a survey of eighty-six people. Sixty-five percent reported stopping medication early. Forty-three percent had no reminder system. Those numbers gave me a starting point, but they could not explain the circumstances of a particular day.",
+        19.651791383219955
+      ],
+      [
+        15,
+        "A question about daily life",
+        "I wanted to see how medication fits into the routines of young adults living independently. A missed dose might follow a late breakfast, an unexpected trip, or a decision to stop once the symptoms disappear. Each calls for a different response.",
+        41.018412698412696
+      ],
+      [
+        18,
+        "Meet Medi",
+        "I designed a seven-day paper probe called Meri Medi Sathi. A character named Medi introduces the activities. The idea was to make it comfortable to talk about missed doses, especially on days when someone chose to skip one.",
+        61.20988662131519
+      ],
+      [
+        20,
+        "A small daily task",
+        "Each day, participants get a short activity. A tracker records what happened. An environment card asks them to map where their medicine sits. Another card asks them to imagine the kind of reminder they would actually want to receive.",
+        80.10648526077098
+      ],
+      [
+        23,
+        "Learning from the pilot",
+        "The pilot helped me check whether the kit made sense without a researcher sitting beside the participant. Medi’s friendly voice helped set the tone. The daily activities also needed to feel manageable enough to complete throughout the week.",
+        99.83328798185941
+      ],
+      [
+        25,
+        "Inside the kit",
+        "The finished kit comes in an envelope inspired by medicine packaging. The introduction comes first. The daily cards follow, with a final reflection saved for the end of the week. Each piece has a clear place in the sequence.",
+        117.58004535147393
+      ],
+      [
+        28,
+        "What I would look for",
+        "I would compare the daily records with the environment maps and reflections. Where does a routine break? What makes it easier to remember? The goal is to find a moment when support would help, before deciding what form that support should take.",
+        136.96172335600906
+      ]
+    ]
+  ]
+]
