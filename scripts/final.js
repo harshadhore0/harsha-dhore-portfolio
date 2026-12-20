@@ -331,7 +331,7 @@ if(!reduce){
  function align(){
   const width=home.clientWidth
   const cell=width>1150?Math.min(60,width/24):60
-  const x=width/2-12*cell
+  const x=desktop.matches?width/2-12*cell:(width/2)%cell
   const top=home.getBoundingClientRect().top
   for(const section of sections){
    const frame=section===work
@@ -340,11 +340,22 @@ if(!reduce){
    if(!target)continue
    const y=(top-section.getBoundingClientRect().top)%cell
    for(const [key,value] of Object.entries({'--cell':cell,'--origin-x':x,'--origin-y':y})){
-    if(desktop.matches)target.style.setProperty(key,value+'px')
-    else target.style.removeProperty(key)
+    target.style.setProperty(key,value+'px')
+
    }
    if(frame && doc.body && !doc.querySelector('body>i') && desktop.matches){
     for(const mark of doc.querySelectorAll('main>i'))doc.body.append(mark.cloneNode())
+   }
+   if(!desktop.matches && (!frame||doc.body)){
+    const host=frame?doc.body:section
+    let layer=host.querySelector(':scope > .phone-stars')
+    if(!layer){
+     layer=host.ownerDocument.createElement('div')
+     layer.className='phone-stars'
+     layer.setAttribute('aria-hidden','true')
+     host.prepend(layer)
+    }
+    layer.style.backgroundPosition=(x-15)+'px '+(y-15)+'px'
    }
    const marks=frame?doc.querySelectorAll('body>i'):section.querySelectorAll(':scope > .cross')
    for(const mark of marks){

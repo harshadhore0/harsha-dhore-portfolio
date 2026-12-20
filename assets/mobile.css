@@ -28,3 +28,13 @@
   #contact .sign{position:relative;inset:auto;transform:none;margin:54px auto 0;width:fit-content;white-space:normal;padding:4px;font-size:12px}
 }
 
+
+.phone-stars{display:none}
+@media(max-width:700px){
+ .phone-stars{display:block;position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='420'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23211f2a' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23211f2a' stop-opacity='.38'/%3E%3Cstop offset='1' stop-color='%23211f2a' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cg id='s' fill='url(%23g)'%3E%3Cpath d='M-15-.5h30v1h-30z'/%3E%3Cpath transform='rotate(90)' d='M-15-.5h30v1h-30z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' x='15.5' y='75.5'/%3E%3Cuse href='%23s' x='195.5' y='195.5'/%3E%3Cuse href='%23s' x='75.5' y='315.5'/%3E%3C/svg%3E")}
+}
+@media(max-width:700px){
+ body>section:before,body>footer:before{background-position:var(--origin-x) var(--origin-y);background-size:60px 60px}
+ .phone-stars{mask-image:radial-gradient(ellipse,rgba(0,0,0,.25),black)}
+}
